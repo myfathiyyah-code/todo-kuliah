@@ -1,0 +1,108 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1edfa;
+    color: #352b49;
+    padding: 35px 18px;
+}
+
+header {
+    background: linear-gradient(135deg, #7652ad, #a78bd2);
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+    border-radius: 20px;
+    max-width: 750px;
+    margin: auto auto 25px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 14px;
+}
+
+.container {
+    background: white;
+    max-width: 750px;
+    margin: auto;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #48336b18;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+    color: #68469b;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 13px;
+    border: 1px solid #e2d9ef;
+    border-radius: 10px;
+    background: #faf8fd;
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    background: #7652ad;
+    color: white;
+    padding: 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #593987;
+}
+
+.judul-daftar {
+    margin-top: 30px;
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    background: #f7f3fc;
+    border: 1px solid #e9e0f4;
+    border-left: 5px solid #9270c1;
+    padding: 17px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+li button {
+    width: 48%;
+    margin-right: 1%;
+}
+
+li button:last-child {
+    background: #d66c7c;
+}
+
+footer {
+    text-align: center;
+    margin: 22px;
+    color: #85769b;
+    font-size: 12px;
+}
