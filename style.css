@@ -1,108 +1,197 @@
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f1edfa;
-    color: #352b49;
-    padding: 35px 18px;
-}
-
-header {
-    background: linear-gradient(135deg, #7652ad, #a78bd2);
-    color: white;
-    text-align: center;
-    padding: 38px 15px;
-    border-radius: 20px;
-    max-width: 750px;
-    margin: auto auto 25px;
-}
-
-header h1 {
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-header p {
-    font-size: 14px;
+  margin: 0;
+  padding: 28px 16px 48px;
+  background: #EEF2EA;
+  color: #2E4034;
 }
 
 .container {
-    background: white;
-    max-width: 750px;
-    margin: auto;
-    padding: 28px;
-    border-radius: 20px;
-    box-shadow: 0 8px 25px #48336b18;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 2rem;
+  color: #3F5E48;
+}
+
+.subtitle {
+  text-align: center;
+  color: #6B7E6F;
+  margin: 6px 0 24px;
 }
 
 h2 {
-    font-size: 19px;
-    margin-bottom: 18px;
-    color: #68469b;
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.card, .stats, .task {
+  background: #FFFFFF;
+  border: 1px solid #D5DFD0;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  color: #6B7E6F;
+}
+
+.stats strong {
+  display: block;
+  font-size: 1.6rem;
+  color: #3F5E48;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #5A6D5E;
 }
 
 input, select {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 13px;
-    border: 1px solid #e2d9ef;
-    border-radius: 10px;
-    background: #faf8fd;
-    font-size: 14px;
+  width: 100%;
+  padding: 11px;
+  margin-top: 4px;
+  border: 1px solid #C5D2C0;
+  border-radius: 8px;
+  background: #F9FBF7;
+  font-size: 1rem;
+}
+
+input:focus, select:focus, button:focus-visible {
+  outline: 2px solid #3F5E48;
+  outline-offset: 1px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 button {
-    border: none;
-    background: #7652ad;
-    color: white;
-    padding: 13px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-    width: 100%;
-    margin-top: 5px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #6F8B73;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  cursor: pointer;
 }
 
 button:hover {
-    background: #593987;
+  background: #546F59;
 }
 
-.judul-daftar {
-    margin-top: 30px;
+.primary {
+  width: 100%;
+  margin-top: 16px;
 }
 
-ul {
-    list-style: none;
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0;
 }
 
-li {
-    background: #f7f3fc;
-    border: 1px solid #e9e0f4;
-    border-left: 5px solid #9270c1;
-    padding: 17px;
-    margin-bottom: 14px;
-    border-radius: 12px;
-    line-height: 1.8;
+.filters button {
+  flex: 1;
+  background: #FFFFFF;
+  color: #3F5E48;
+  border: 1px solid #C5D2C0;
 }
 
-li button {
-    width: 48%;
-    margin-right: 1%;
+.filters button:hover {
+  background: #E3EBDF;
 }
 
-li button:last-child {
-    background: #d66c7c;
+.filters button.active {
+  background: #3F5E48;
+  color: #FFFFFF;
+  border-color: #3F5E48;
 }
 
-footer {
-    text-align: center;
-    margin: 22px;
-    color: #85769b;
-    font-size: 12px;
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.task input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #3F5E48;
+}
+
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-content h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.task-content p {
+  margin: 3px 0;
+  font-size: 0.85rem;
+  color: #6B7E6F;
+}
+
+.task.completed h3 {
+  text-decoration: line-through;
+  color: #8A9A8D;
+}
+
+.late {
+  color: #B0483C !important;
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  background: #E3EBDF;
+  color: #3F5E48;
+}
+
+.tag.Tinggi { background: #F5DCD7; color: #8E3A2F; }
+.tag.Sedang { background: #F3EBCB; color: #7A6420; }
+
+.delete {
+  background: #B0483C;
+}
+
+.delete:hover {
+  background: #8E3A2F;
+}
+
+.empty {
+  text-align: center;
+  padding: 28px 12px;
+  color: #6B7E6F;
+}
+
+@media (max-width: 480px) {
+  .row { grid-template-columns: 1fr; }
+  .task { flex-wrap: wrap; }
+  .delete { width: 100%; }
 }

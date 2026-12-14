@@ -1,342 +1,59 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My To Do List</title>
-
-<style>
-* {
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    margin: 0;
-    padding: 25px 15px;
-    background: #F5F3E9;
-    color: #35483C;
-}
-
-.container {
-    max-width: 750px;
-    margin: auto;
-}
-
-h1 {
-    text-align: center;
-    color: #496653;
-}
-
-.subtitle {
-    text-align: center;
-    color: #788778;
-    margin-bottom: 25px;
-}
-
-.form, .stats, .task {
-    background: white;
-    padding: 18px;
-    border: 1px solid #DCE4D8;
-    border-radius: 14px;
-    margin-bottom: 15px;
-}
-
-input, select {
-    width: 100%;
-    padding: 12px;
-    margin: 7px 0;
-    border: 1px solid #CCD8CA;
-    border-radius: 8px;
-    background: #FAFBF7;
-}
-
-button {
-    padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
-    background: #6F8B73;
-    color: white;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #526E58;
-}
-
-.stats {
-    display: flex;
-    justify-content: space-around;
-    text-align: center;
-}
-
-.stats strong {
-    display: block;
-    font-size: 22px;
-    color: #52745A;
-}
-
-.filters {
-    display: flex;
-    gap: 8px;
-    margin: 15px 0;
-}
-
-.filters button {
-    flex: 1;
-}
-
-.filters .active {
-    background: #405B46;
-}
-
-.task {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-.task input[type="checkbox"] {
-    width: 19px;
-    height: 19px;
-    margin-top: 3px;
-    accent-color: #6F8B73;
-}
-
-.task-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.task-content h3 {
-    margin: 0 0 8px;
-    overflow-wrap: anywhere;
-}
-
-.task-content p {
-    margin: 5px 0;
-    font-size: 13px;
-    color: #718071;
-}
-
-.task.completed {
-    opacity: 1;
-    filter: none;
-    background: white;
-}
-
-.task.completed h3 {
-    text-decoration: line-through;
-    color: #35483C;
-}
-
-.delete {
-    background: #B76D62;
-}
-
-.empty {
-    text-align: center;
-    padding: 25px;
-    color: #849184;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My To Do List</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<div class="container">
+  <main class="container">
+    <h1>My To Do List</h1>
+    <p class="subtitle">Atur tugas kuliahmu, satu hari satu langkah.</p>
 
-<h1>My To Do List</h1>
-<p class="subtitle">Organize your tasks, one day at a time.</p>
+    <section class="stats" aria-label="Ringkasan tugas">
+      <div><strong id="total">0</strong>Total</div>
+      <div><strong id="active">0</strong>Aktif</div>
+      <div><strong id="done">0</strong>Selesai</div>
+    </section>
 
-<div class="stats">
-    <div><strong id="total">0</strong>Total</div>
-    <div><strong id="active">0</strong>Aktif</div>
-    <div><strong id="done">0</strong>Selesai</div>
-</div>
+    <section class="card">
+      <h2>Tambah Tugas</h2>
+      <form id="taskForm">
+        <label for="taskName">Nama tugas</label>
+        <input id="taskName" placeholder="Contoh: Laporan praktikum" required>
 
-<div class="form">
-    <h3>Tambah Tugas</h3>
+        <label for="course">Mata kuliah</label>
+        <input id="course" placeholder="Contoh: Basis Data">
 
-    <form id="taskForm">
-        <input id="taskName" placeholder="Nama tugas..." required>
-        <input id="course" placeholder="Mata kuliah...">
+        <div class="row">
+          <div>
+            <label for="priority">Prioritas</label>
+            <select id="priority">
+              <option>Rendah</option>
+              <option selected>Sedang</option>
+              <option>Tinggi</option>
+            </select>
+          </div>
+          <div>
+            <label for="deadline">Deadline</label>
+            <input id="deadline" type="date">
+          </div>
+        </div>
 
-        <select id="priority">
-            <option>Rendah</option>
-            <option selected>Sedang</option>
-            <option>Tinggi</option>
-        </select>
+        <button type="submit" class="primary">Tambah tugas</button>
+      </form>
+    </section>
 
-        <label for="deadline">Deadline:</label>
-        <input id="deadline" type="date">
+    <nav class="filters" aria-label="Filter tugas">
+      <button class="active" data-filter="all">Semua</button>
+      <button data-filter="active">Aktif</button>
+      <button data-filter="done">Selesai</button>
+    </nav>
 
-        <button type="submit">+ Tambah Tugas</button>
-    </form>
-</div>
+    <section id="taskList" aria-live="polite"></section>
+  </main>
 
-<div class="filters">
-    <button class="active" data-filter="all">Semua</button>
-    <button data-filter="active">Aktif</button>
-    <button data-filter="done">Selesai</button>
-</div>
-
-<div id="taskList"></div>
-
-</div>
-
-<script>
-const STORAGE_KEY = "my_task_planner_v2";
-
-let tasks = [];
-let currentFilter = "all";
-
-// Ambil tugas yang sudah tersimpan
-try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const oldSaved = localStorage.getItem("tasks");
-
-    const data = saved !== null ? saved : oldSaved;
-
-    if (data) {
-        const parsed = JSON.parse(data);
-        if (Array.isArray(parsed)) tasks = parsed;
-    }
-} catch (error) {
-    console.error("Gagal membaca tugas:", error);
-}
-
-// Simpan otomatis
-function saveTasks() {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-    } catch (error) {
-        alert("Tugas gagal disimpan. Periksa penyimpanan browser.");
-    }
-}
-
-// Tambah tugas
-document.getElementById("taskForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const name = document.getElementById("taskName").value.trim();
-    const course = document.getElementById("course").value.trim();
-    const priority = document.getElementById("priority").value;
-    const deadline = document.getElementById("deadline").value;
-
-    if (!name) return;
-
-    tasks.push({
-        id: Date.now() + Math.random(),
-        name: name,
-        course: course,
-        priority: priority,
-        deadline: deadline,
-        completed: false
-    });
-
-    saveTasks();
-    this.reset();
-    renderTasks();
-});
-
-// Tandai selesai atau aktif
-function toggleTask(id) {
-    tasks = tasks.map(task => {
-        if (task.id === id) {
-            task.completed = !task.completed;
-        }
-        return task;
-    });
-
-    saveTasks();
-    renderTasks();
-}
-
-// Hapus satu tugas
-function deleteTask(id) {
-    if (!confirm("Yakin ingin menghapus tugas ini?")) return;
-
-    tasks = tasks.filter(task => task.id !== id);
-    saveTasks();
-    renderTasks();
-}
-
-// Filter tugas
-document.querySelectorAll("[data-filter]").forEach(button => {
-    button.addEventListener("click", function() {
-        currentFilter = this.dataset.filter;
-
-        document.querySelectorAll("[data-filter]").forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        this.classList.add("active");
-        renderTasks();
-    });
-});
-
-// Tampilkan tugas
-function renderTasks() {
-    const list = document.getElementById("taskList");
-    list.innerHTML = "";
-
-    document.getElementById("total").textContent = tasks.length;
-    document.getElementById("active").textContent =
-        tasks.filter(t => !t.completed).length;
-    document.getElementById("done").textContent =
-        tasks.filter(t => t.completed).length;
-
-    let filtered = tasks.filter(task => {
-        if (currentFilter === "active") return !task.completed;
-        if (currentFilter === "done") return task.completed;
-        return true;
-    });
-
-    if (filtered.length === 0) {
-        list.innerHTML = '<div class="empty">Belum ada tugas.</div>';
-        return;
-    }
-
-    filtered.forEach(task => {
-        const card = document.createElement("div");
-        card.className = "task" + (task.completed ? " completed" : "");
-
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = task.completed;
-        checkbox.addEventListener("change", () => toggleTask(task.id));
-
-        const content = document.createElement("div");
-        content.className = "task-content";
-
-        const title = document.createElement("h3");
-        title.textContent = task.name;
-
-        const course = document.createElement("p");
-        course.textContent = "Mata kuliah: " + (task.course || "-");
-
-        const priority = document.createElement("p");
-        priority.textContent = "Prioritas: " + task.priority;
-
-        const deadline = document.createElement("p");
-        deadline.textContent = "Deadline: " + (task.deadline || "-");
-
-        content.append(title, course, priority, deadline);
-
-        const del = document.createElement("button");
-        del.className = "delete";
-        del.textContent = "Hapus";
-        del.addEventListener("click", () => deleteTask(task.id));
-
-        card.append(checkbox, content, del);
-        list.appendChild(card);
-    });
-}
-
-// Tampilkan data saat halaman dibuka
-renderTasks();
-</script>
-
+  <script src="script.js"></script>
 </body>
 </html>
