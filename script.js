@@ -1,5 +1,5 @@
-const STORAGE_KEY = "todo_kuliah_v3";
-const SEED_KEY = "todo_kuliah_v3_seeded";
+const STORAGE_KEY = "todo_kuliah_v4";
+const SEED_KEY = "todo_kuliah_v4_seeded";
 
 let tasks = [];
 let currentFilter = "all";
@@ -15,9 +15,9 @@ function loadTasks() {
     // Contoh tugas, hanya muncul saat pertama kali dibuka
     if (tasks.length === 0 && !localStorage.getItem(SEED_KEY)) {
       tasks = [
-        { id: 1, name: "Laporan praktikum", course: "Basis Data", priority: "Tinggi", deadline: "2026-12-20", completed: false },
-        { id: 2, name: "Baca bab 5", course: "Algoritma", priority: "Sedang", deadline: "2026-12-22", completed: false },
-        { id: 3, name: "Kumpulkan makalah", course: "Bahasa Indonesia", priority: "Rendah", deadline: "2026-12-10", completed: true }
+        { id: 1, name: "Menyelesaikan laporan praktikum Basis Data", course: "", priority: "Tinggi", deadline: "2026-12-10", completed: false },
+        { id: 2, name: "Membuat slide presentasi kelompok PBO", course: "", priority: "Sedang", deadline: "2026-12-12", completed: false },
+        { id: 3, name: "Push project To-Do List ke GitHub & Vercel", course: "", priority: "Rendah", deadline: "2026-12-14", completed: true }
       ];
       localStorage.setItem(SEED_KEY, "1");
       saveTasks();
@@ -44,8 +44,9 @@ function todayString() {
 
 function formatDate(str) {
   if (!str) return "-";
+  const bulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
   const [y, m, d] = str.split("-");
-  return d + "/" + m + "/" + y;
+  return parseInt(d, 10) + " " + bulan[parseInt(m, 10) - 1] + " " + y;
 }
 
 // Tambah tugas
@@ -134,18 +135,17 @@ function renderTasks() {
     title.textContent = task.name;
 
     const course = document.createElement("p");
-    course.textContent = "Mata kuliah: " + (task.course || "-");
+    course.textContent = "Mata Kuliah: " + (task.course || "Belum dipilih");
 
     const priority = document.createElement("p");
-    priority.append("Prioritas: ");
     const tag = document.createElement("span");
     tag.className = "tag " + task.priority;
-    tag.textContent = task.priority;
+    tag.textContent = "Prioritas: " + task.priority;
     priority.appendChild(tag);
 
     const deadline = document.createElement("p");
     const late = task.deadline && task.deadline < today && !task.completed;
-    deadline.textContent = "Deadline: " + formatDate(task.deadline) + (late ? " (terlambat)" : "");
+    deadline.textContent = "Deadline: " + formatDate(task.deadline) + (late ? " (Lewat)" : "");
     if (late) deadline.className = "late";
 
     content.append(title, course, priority, deadline);
@@ -159,6 +159,15 @@ function renderTasks() {
     list.appendChild(card);
   });
 }
+
+// Hapus semua tugas yang selesai
+document.getElementById("clearDone").addEventListener("click", function () {
+  if (!tasks.some(t => t.completed)) return;
+  if (!confirm("Hapus semua tugas yang sudah selesai?")) return;
+  tasks = tasks.filter(t => !t.completed);
+  saveTasks();
+  renderTasks();
+});
 
 loadTasks();
 renderTasks();

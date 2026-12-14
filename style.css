@@ -195,3 +195,17 @@ button:hover {
   .task { flex-wrap: wrap; }
   .delete { width: 100%; }
 }
+
+.link {
+  background: none;
+  color: #5A6D5E;
+  padding: 4px 2px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.link:hover {
+  background: none;
+  color: #B0483C;
+  text-decoration: underline;
+}
